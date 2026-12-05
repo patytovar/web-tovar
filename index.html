@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patricia Tovar | Department of Economics, PUCP</title>
+<meta name="description" content="Patricia Tovar, Professor of Economics at Pontificia Universidad Católica del Perú. International trade, political economy, development.">
+<style>
+  :root {
+    --ink: #22313f;
+    --text: #333;
+    --muted: #5f6b76;
+    --accent: #a31f34;
+    --link: #1f5f8b;
+    --band: #f2f1ef;
+    --rule: #dcdad6;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--text); background: #fff; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { color: var(--accent); }
+
+  header.top { border-bottom: 1px solid var(--rule); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { font-family: var(--serif); font-size: 20px; color: var(--ink); text-decoration: none; }
+  .brand b { color: var(--accent); font-weight: 700; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--accent); text-decoration: underline; }
+
+  .hero .wrap { display: flex; gap: 40px; align-items: center; padding-top: 44px; padding-bottom: 44px; }
+  .hero img { width: 200px; height: 240px; object-fit: cover; object-position: center 20%; flex-shrink: 0; }
+  h1 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: 44px; line-height: 1.15; margin: 0 0 6px; }
+  .role { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 19px; margin: 0 0 18px; }
+  .label { display: block; font-size: 13px; font-weight: 600; color: var(--link); margin-bottom: 2px; }
+  .hero .aff { font-size: 15px; margin: 0; }
+
+  section { padding: 44px 0; }
+  section.band { background: var(--band); }
+  h2 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: 30px; margin: 0 0 22px; }
+  h3 { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin: 30px 0 12px; }
+  .intro p { font-size: 19px; line-height: 1.65; max-width: 46em; margin: 0; }
+
+  .fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .field { background: #fff; padding: 20px 22px; border-top: 3px solid var(--accent); }
+  .field .kind { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  .field p.name { font-family: var(--serif); font-size: 21px; color: var(--ink); margin: 0; }
+
+  ol.pubs { list-style: none; margin: 0; padding: 0; }
+  ol.pubs > li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  ol.pubs > li:first-child { padding-top: 0; }
+  .pt { font-family: var(--serif); font-size: 19px; line-height: 1.4; color: var(--ink); }
+  .pt a { color: var(--ink); text-decoration: none; }
+  .pt a:hover { color: var(--accent); text-decoration: underline; }
+  .pm { font-size: 15px; color: var(--muted); margin-top: 3px; }
+  .pm i { color: var(--text); }
+  .note { font-size: 14px; color: var(--muted); margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--rule); }
+  .go { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; }
+
+  .courses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .course { background: #fff; padding: 18px 22px; }
+  .course .code { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .course .cname { font-family: var(--serif); font-size: 20px; color: var(--ink); margin: 2px 0 4px; }
+  .course .lvl { font-size: 14px; color: var(--muted); }
+
+  .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 16px; }
+  .contact p { margin: 0; }
+  .contact .label { color: var(--accent); }
+
+  footer { border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); padding: 20px 0 28px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .hero .wrap { flex-direction: column; align-items: flex-start; gap: 22px; padding-top: 30px; padding-bottom: 30px; }
+    .hero img { width: 150px; height: 180px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 26px; }
+    section { padding: 34px 0; }
+    .intro p { font-size: 17px; }
+    .fields, .courses, .contact { grid-template-columns: 1fr; gap: 14px; }
+    .pt { font-size: 17px; }
+    nav ul { gap: 4px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><b>PUCP</b> Economics</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img src="foto.jpg" alt="Portrait of Patricia Tovar" width="200" height="240">
+    <div>
+      <h1>Patricia Tovar</h1>
+      <p class="role">Professor of Economics</p>
+      <p class="aff"><span class="label">Affiliation</span>Department of Economics, Pontificia Universidad Católica del Perú, Lima</p>
+    </div>
+  </div>
+</div>
+
+<section id="about" class="band intro">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>I am a Full Professor in the Department of Economics at Pontificia Universidad Católica del Perú, where I direct the Ph.D. Program. My research focuses on international trade and political economy, with a particular interest in trade agreements, tariffs and temporary trade barriers. I received my Ph.D. in Economics from the University of Maryland at College Park and was previously Assistant Professor at Brandeis University.</p>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research Fields</h2>
+    <div class="fields">
+      <div class="field" style="background:var(--band)"><p class="kind">Primary field</p><p class="name">International Trade</p></div>
+      <div class="field" style="background:var(--band)"><p class="kind">Secondary field</p><p class="name">Political Economy</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="publications" class="band">
+  <div class="wrap">
+    <h2>Publications</h2>
+
+    <h3>Journal articles and book chapters</h3>
+    <ol class="pubs">
+      <li>
+        <div class="pt"><a href="https://doi.org/10.1007/s10290-025-00623-2">The Impact of Free Trade Agreements on the Tariffs of Nonmember Countries: Evidence from NAFTA</a></div>
+        <div class="pm"><i>Review of World Economics</i>, November 2026, 162, pp. 1101–1129.</div>
+        <a class="go" href="https://doi.org/10.1007/s10290-025-00623-2">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://doi.org/10.1016/j.jinteco.2022.103643">Intra-bloc Tariffs and Preferential Margins in Trade Agreements</a></div>
+        <div class="pm">With Emanuel Ornelas. <i>Journal of International Economics</i>, September 2022, 138, Article 103643.</div>
+        <a class="go" href="https://doi.org/10.1016/j.jinteco.2022.103643">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://doi.org/10.1017/S1474745621000537">Political–Economic Determinants of External Import Protection under a Preferential Trade Agreement</a></div>
+        <div class="pm"><i>World Trade Review</i>, May 2022, 21(2), pp. 159–184.</div>
+        <a class="go" href="https://doi.org/10.1017/S1474745621000537">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://doi.org/10.1016/j.jdeveco.2019.102383">Preferential and Multilateral Liberalization: Evidence from Latin America's Use of Tariffs, Antidumping and Safeguards</a></div>
+        <div class="pm"><i>Journal of Development Economics</i>, November 2019, 141.</div>
+        <a class="go" href="https://doi.org/10.1016/j.jdeveco.2019.102383">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://doi.org/10.1017/S1474745619000028"><i>Indonesia–Chicken</i>: Tensions between International Trade and Domestic Food Policies?</a></div>
+        <div class="pm">With Boris Rigod. <i>World Trade Review</i>, April 2019, 18(2), pp. 219–243.</div>
+        <a class="go" href="https://doi.org/10.1017/S1474745619000028">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://doi.org/10.1111/ecpo.12083">Preferential Liberalization, Antidumping, and Safeguards: Stumbling Block Evidence from MERCOSUR</a></div>
+        <div class="pm">With Chad Bown. <i>Economics &amp; Politics</i>, November 2016, 28(3), pp. 262–294.</div>
+        <div class="note">Reprinted in Spanish in <i>Economía</i>, July–December 2017, XL(80), pp. 29–70. <a href="http://revistas.pucp.edu.pe/index.php/economia/article/view/19794">Spanish version</a></div>
+        <a class="go" href="https://doi.org/10.1111/ecpo.12083">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://www.cambridge.org/us/universitypress/subjects/law/international-trade-law/trade-cooperation-purpose-design-and-effects-preferential-trade-agreements">What Do We Know About Preferential Trade Agreements and Temporary Trade Barriers?</a></div>
+        <div class="pm">With Chad Bown and Baybars Karacaovali. In <i>Trade Cooperation: The Purpose, Design and Effects of Preferential Trade Agreements</i>, Andreas Dür and Manfred Elsig (eds.), Cambridge, UK: Cambridge University Press, 2015, pp. 433–462 (chapter 18).</div>
+        <a class="go" href="https://www.cambridge.org/us/universitypress/subjects/law/international-trade-law/trade-cooperation-purpose-design-and-effects-preferential-trade-agreements">See the book →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="http://dx.doi.org/10.1080/09638199.2013.764920">External Tariffs under a Free Trade Area</a></div>
+        <div class="pm"><i>Journal of International Trade and Economic Development</i>, 2014, 23(5), pp. 656–681.</div>
+        <a class="go" href="http://dx.doi.org/10.1080/09638199.2013.764920">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://doi.org/10.1017/S1474745612000250">Preferential Trade Agreements and Unilateral Liberalization: Evidence from CAFTA</a></div>
+        <div class="pm"><i>World Trade Review</i>, November 2012, 11(4), pp. 591–619.</div>
+        <a class="go" href="https://doi.org/10.1017/S1474745612000250">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0022199611000730">Policy Choice: Theory and Evidence from Commitment via International Trade Agreements</a></div>
+        <div class="pm">With Nuno Limão. <i>Journal of International Economics</i>, November 2011, 85(2), pp. 186–205.</div>
+        <div class="note">Reprinted in <i>Policy Externalities and International Agreements</i>, by Nuno Limão, World Scientific, 2018, pp. 179–198. <a href="https://www.worldscientific.com/worldscibooks/10.1142/10234">See the book</a></div>
+        <a class="go" href="https://www.sciencedirect.com/science/article/abs/pii/S0022199611000730">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt">India’s Use of Temporary Trade Barriers</div>
+        <div class="pm">In <i>The Great Recession and Import Protection: The Role of Temporary Trade Barriers</i>, Chad P. Bown (ed.), London, UK: CEPR and the World Bank, July 2011, pp. 243–285.</div>
+      </li>
+      <li>
+        <div class="pt"><a href="https://www.sciencedirect.com/science/article/abs/pii/S002219961000108X">Lobbying Costs and Trade Policy</a></div>
+        <div class="pm"><i>Journal of International Economics</i>, March 2011, 83(2), pp. 126–136.</div>
+        <a class="go" href="https://www.sciencedirect.com/science/article/abs/pii/S002219961000108X">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0304387810000623">Trade Liberalization, Antidumping and Safeguards: Evidence from India’s Tariff Reform</a></div>
+        <div class="pm">With Chad Bown. <i>Journal of Development Economics</i>, September 2011, 96(1), pp. 115–125.</div>
+        <div class="note">Reprinted in <i>Dumping and Antidumping Trade Protection</i>, Bruce A. Blonigen and Thomas J. Prusa (eds.), UK: Edward Elgar Publishing, 2019, Ch. 34. <a href="https://www.e-elgar.com/shop/dumping-and-antidumping-trade-protection">See the book</a></div>
+        <a class="go" href="https://www.sciencedirect.com/science/article/abs/pii/S0304387810000623">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0022199609000142">The Effects of Loss Aversion on Trade Policy: Theory and Evidence</a></div>
+        <div class="pm"><i>Journal of International Economics</i>, June 2009, 78(1), pp. 154–167.</div>
+        <div class="note">Featured in <i>The New York Times</i>, “Two Words That Could Shape the Politics of the Trade War: Loss Aversion”, by Neil Irwin, 13 July 2018.</div>
+        <a class="go" href="https://www.sciencedirect.com/science/article/abs/pii/S0022199609000142">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://investigacion.bcrp.gob.pe/en/research/magazine-estudios-economicos/ree-06/ree-06-08-en">Terms of Trade and Business Cycles: 1950–1998</a></div>
+        <div class="pm">With Alejandro Chuy. <i>Revista de Estudios Económicos</i>, Central Bank of Peru, Number 6, November 2000.</div>
+        <a class="go" href="https://investigacion.bcrp.gob.pe/en/research/magazine-estudios-economicos/ree-06/ree-06-08-en">Read the article →</a>
+      </li>
+      <li>
+        <div class="pt"><a href="https://investigacion.bcrp.gob.pe/en/research/magazine-estudios-economicos/ree-04/ree-04-04-en">Evolution of the Spreads on Foreign Private Loans: The Peruvian Case, 1992–1997</a></div>
+        <div class="pm">With Miguel Cruz. <i>Revista de Estudios Económicos</i>, Central Bank of Peru, Number 4, July 1999.</div>
+        <a class="go" href="https://investigacion.bcrp.gob.pe/en/research/magazine-estudios-economicos/ree-04/ree-04-04-en">Read the article →</a>
+      </li>
+    </ol>
+
+    <h3>Other publications</h3>
+    <ol class="pubs">
+      <li>
+        <div class="pt"><a href="http://voxeu.org/article/mercosur-not-really-free-trade-agreement-let-alone-customs-union">MERCOSUR is not really a free trade agreement, let alone a customs union</a></div>
+        <div class="pm">With Chad Bown. <i>VoxEU.org</i>, 17 September 2016.</div>
+        <a class="go" href="http://voxeu.org/article/mercosur-not-really-free-trade-agreement-let-alone-customs-union">Read the column →</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <h2>Teaching</h2>
+    <p style="margin:0 0 20px;color:var(--muted)">Courses I currently teach at Pontificia Universidad Católica del Perú.</p>
+    <div class="courses">
+      <div class="course" style="background:var(--band)"><div class="code">ECO 837 · Ph.D.</div><div class="cname">Introduction to the Research Seminar I</div><div class="lvl">Since 2025-I</div></div>
+      <div class="course" style="background:var(--band)"><div class="code">ECO 838 · Ph.D.</div><div class="cname">Introduction to the Research Seminar II</div><div class="lvl">Since 2025-II</div></div>
+      <div class="course" style="background:var(--band)"><div class="code">ECO 759 · M.A.</div><div class="cname">International Economics</div><div class="lvl">Since 2012-II</div></div>
+      <div class="course" style="background:var(--band)"><div class="code">ECO 209 · Undergraduate</div><div class="cname">International Economics 2</div><div class="lvl">Since 2014-I</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="wrap">
+    <h2>Contact Information</h2>
+    <div class="contact">
+      <p><span class="label">Email Address</span><a href="mailto:ptovar@pucp.edu.pe">ptovar@pucp.edu.pe</a></p>
+      <p><span class="label">Phone</span><a href="tel:+5116262000">(511) 626-2000</a></p>
+      <p><span class="label">Office</span>Department of Economics<br>Pontificia Universidad Católica del Perú<br>Av. Universitaria 1801, San Miguel<br>Lima 32, Perú</p>
+      <p><span class="label">University profile</span><a href="http://www.pucp.edu.pe/patricia-tovar-rodriguez/">pucp.edu.pe/patricia-tovar-rodriguez</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© Patricia Tovar · Department of Economics, Pontificia Universidad Católica del Perú</div>
+</footer>
+
+</body>
+</html>
