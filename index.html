@@ -66,6 +66,11 @@
   .course .code { font-size: 13px; color: var(--accent); font-weight: 600; }
   .course .cname { font-family: var(--serif); font-size: 20px; color: var(--ink); margin: 2px 0 4px; }
   .course .lvl { font-size: 14px; color: var(--muted); }
+  .cvbtn { display: inline-block; margin-top: 18px; padding: 10px 22px; border: 2px solid var(--accent); color: var(--accent); font-size: 16px; text-decoration: none; background: #fff; }
+  .cvbtn:hover, .cvbtn:focus-visible { background: var(--accent); color: #fff; text-decoration: none; outline: none; }
+  .contact-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 22px; }
+  .contact-head h2 { margin: 0; }
+  .contact-head .cvbtn { margin-top: 0; }
   .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 16px; }
   .contact p { margin: 0; }
   .contact .label { color: var(--accent); }
@@ -98,6 +103,7 @@
         <li><a href="#publications">Publications</a></li>
         <li><a href="#teaching">Teaching</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="CV_Patricia_Tovar.pdf" target="_blank" rel="noopener">CV</a></li>
       </ul>
     </nav>
   </div>
@@ -110,6 +116,7 @@
       <h1>Patricia Tovar</h1>
       <p class="role">Professor of Economics</p>
       <p class="aff"><span class="label">Affiliation</span>Department of Economics, Pontificia Universidad Católica del Perú, Lima</p>
+      <a class="cvbtn" href="CV_Patricia_Tovar.pdf" target="_blank" rel="noopener">View &amp; Download CV</a>
     </div>
   </div>
 </div>
@@ -248,7 +255,10 @@
 
 <section id="contact" class="band">
   <div class="wrap">
-    <h2>Contact Information</h2>
+    <div class="contact-head">
+      <h2>Contact Information</h2>
+      <a class="cvbtn" href="CV_Patricia_Tovar.pdf" target="_blank" rel="noopener">View &amp; Download CV</a>
+    </div>
     <div class="contact">
       <p><span class="label">Email Address</span><a href="mailto:ptovar@pucp.edu.pe">ptovar@pucp.edu.pe</a></p>
       <p><span class="label">Phone</span><a href="tel:+5116262000">(511) 626-2000</a></p>
