@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 1 · Acuerdos de Libre Comercio · Economía Internacional 2</title>
+<style>
+  :root {
+    --ink: #22313f; --text: #333; --muted: #5f6b76; --accent: #a31f34; --link: #1f5f8b;
+    --band: #f2f1ef; --rule: #dcdad6;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --cB: #c0392b; --cE: #22313f; --cM: #1f5f8b; --gain: #2e8b57; --loss: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--text); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid var(--rule); padding: 14px 0; }
+  header .k { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+  h1 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: 38px; line-height: 1.15; margin: 4px 0 0; }
+  h2 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: 27px; margin: 0 0 16px; }
+  section { padding: 36px 0; }
+  .band { background: var(--band); }
+  .intro p { max-width: 46em; margin: 0 0 14px; }
+  sub, sup { font-size: 70%; }
+
+  .lab { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); gap: 24px; align-items: start; }
+  .chart { background: #fff; border: 1px solid var(--rule); padding: 8px; }
+  svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  svg text { font-family: var(--sans); font-size: 13px; fill: var(--text); }
+  svg .lbl { font-weight: 600; }
+  svg .small { font-size: 11px; fill: var(--muted); }
+
+  .panel { display: flex; flex-direction: column; gap: 16px; }
+  .ctl label { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .ctl label span { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ctl .hint { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); margin: 4px 0 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; font-size: 15px; padding: 10px 14px; min-height: 44px; border: 1px solid var(--rule); background: #fff; color: var(--ink); cursor: pointer; flex: 1 1 auto; }
+  button:hover, button:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+  button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button.reset { flex: 0 0 auto; color: var(--muted); }
+
+  .verdict { background: #fff; border-left: 4px solid var(--accent); padding: 12px 14px; }
+  .verdict .case { font-weight: 700; color: var(--ink); }
+  .verdict p { margin: 4px 0 0; font-size: 15px; }
+  table.w { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
+  table.w th, table.w td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+  table.w td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .pos { color: var(--gain); } .neg { color: var(--loss); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 8px 4px 2px; }
+  .legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
+  .legend i.box { height: 12px; opacity: .55; }
+
+  ol.q { margin: 0; padding-left: 22px; max-width: 46em; }
+  ol.q li { margin-bottom: 14px; }
+  footer { border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); padding: 18px 0 26px; }
+
+  @media (max-width: 800px) {
+    body { font-size: 16px; }
+    h1 { font-size: 29px; }
+    h2 { font-size: 23px; }
+    section { padding: 26px 0; }
+    .lab { grid-template-columns: 1fr; gap: 16px; }
+    .wrap { padding: 0 14px; }
+    svg text { font-size: 21px; }
+    svg .small { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="k">Economía Internacional 2 · Clase 1</div>
+    <h1>Acuerdos de Libre Comercio: creación y desviación de comercio</h1>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h2>La idea</h2>
+    <p>Supongamos tres países. A importa un bien y le cobra un arancel uniforme t<sup>A</sup> por unidad. B y C le venden ese bien; C es el productor más eficiente y su oferta al precio mundial P<sub>C</sub> es perfectamente elástica, mientras que B tiene una oferta de exportaciones con pendiente positiva. Antes del acuerdo, el precio en A es P<sup>t</sup><sub>C</sub> = P<sub>C</sub> + t<sup>A</sup>: B exporta 0M<sub>1</sub> (su oferta con arancel, E<sup>t</sup><sub>B</sub>, corta ese precio en M<sub>1</sub>), C cubre el resto hasta M<sub>3</sub>, y A recauda el arancel sobre todas sus importaciones.</p>
+    <p>Ahora A y B forman un área de libre comercio y eliminan el arancel entre ellos, pero cada uno mantiene su propio arancel frente a C (con reglas de origen, y suponiendo por simplicidad t<sup>B</sup> = 0). Si la oferta de B no alcanza para cubrir toda la demanda de importaciones de A, como con la curva S<sup>1</sup><sub>B</sub>, A sigue importando de C y el precio en A no cambia. B vende toda su producción en A al precio P<sup>t</sup><sub>C</sub> y A importa 0M<sub>2</sub> de B. Es un caso de pura <strong>desviación de comercio</strong>: A pierde en recaudación a + b + c + d, B gana a + b + c, y el bloque pierde el área d, que es el mayor costo de producir en B lo que antes se compraba a C.</p>
+    <p>Si la oferta de B está suficientemente a la derecha, como S<sup>2</sup><sub>B</sub>, y corta la demanda de importaciones M<sub>A</sub> por debajo del punto F, C queda eliminado como proveedor. El precio en A ya no es P<sup>t</sup><sub>C</sub>: lo determina la intersección de M<sub>A</sub> con la oferta de B, y se <strong>crea comercio</strong> en la cantidad M<sub>3</sub>M<sub>4</sub>. A pierde la recaudación FGKM pero gana FGHN por la caída del precio; en neto gana el triángulo GHI y pierde el rectángulo NIKM, así que el efecto en A es ambiguo.</p>
+    <p>Mientras más a la derecha esté la oferta de B, más cerca de P<sub>C</sub> estará el precio en A y más probable es que A gane. En el límite, si el precio cae hasta P<sub>C</sub>, ya no hay transferencia de ingreso a B y solo queda la ganancia por creación de comercio. En el gráfico de abajo puede mover la oferta de B y ver al instante cuál de estos casos se produce y cómo cambia el bienestar de A, de B y del bloque.</p>
+  </div>
+</section>
+
+<section class="band" id="grafico">
+  <div class="wrap">
+    <h2>Gráfico interactivo</h2>
+    <div class="lab">
+      <div>
+        <div class="chart">
+          <svg id="g" viewBox="0 0 560 420" role="img" aria-labelledby="gt gd">
+            <title id="gt">Área de libre comercio entre A y B</title>
+            <desc id="gd">Demanda de importaciones de A, oferta de exportaciones de B con y sin arancel, y precios PC y PC más el arancel. Las áreas sombreadas muestran las ganancias y pérdidas de bienestar.</desc>
+          </svg>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:var(--cM)"></i>M<sub>A</sub> demanda de importaciones de A</span>
+          <span><i style="background:var(--cB)"></i>S<sub>B</sub> oferta de B en el ALC</span>
+          <span><i style="background:var(--cE);opacity:.6"></i>E<sup>t</sup><sub>B</sub> oferta de B con arancel (antes)</span>
+          <span><i class="box" style="background:#e8b04a"></i>Transferencia de A a B</span>
+          <span><i class="box" style="background:var(--loss)"></i>Pérdida</span>
+          <span><i class="box" style="background:var(--gain)"></i>Ganancia</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="btns" role="group" aria-label="Escenarios">
+          <button id="s1" type="button">Escenario 1: S<sup>1</sup><sub>B</sub></button>
+          <button id="s2" type="button">Escenario 2: S<sup>2</sup><sub>B</sub></button>
+          <button id="rs" type="button" class="reset">Restablecer</button>
+        </div>
+
+        <div class="ctl">
+          <label for="pos">Posición de la oferta de B <span id="posv"></span></label>
+          <input id="pos" type="range" min="0" max="75" step="0.5">
+          <div class="hint">Cuánto exporta B al precio P<sub>C</sub>. Más a la derecha = B ofrece más.</div>
+        </div>
+        <div class="ctl">
+          <label for="slo">Pendiente de la oferta de B <span id="slov"></span></label>
+          <input id="slo" type="range" min="0.02" max="0.12" step="0.001">
+          <div class="hint">Más pendiente = la producción de B se encarece más rápido.</div>
+        </div>
+
+        <div class="verdict" aria-live="polite">
+          <div class="case" id="case"></div>
+          <p id="expl"></p>
+        </div>
+
+        <table class="w" aria-label="Cambio en el bienestar">
+          <thead><tr><th>Cambio en el bienestar</th><th style="text-align:right">Monto</th></tr></thead>
+          <tbody>
+            <tr><td>País A</td><td class="n" id="wA"></td></tr>
+            <tr><td>País B</td><td class="n" id="wB"></td></tr>
+            <tr><td>Bloque A + B (y el mundo)</td><td class="n" id="wW"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Preguntas para discutir</h2>
+    <ol class="q">
+      <li>Con la curva S<sup>1</sup><sub>B</sub>, el precio en A no cambia y aun así A pierde. ¿Quién se queda con la recaudación que pierde A y por qué el bloque en conjunto pierde el área d? ¿Qué incentivos tienen los exportadores de B para promover el acuerdo?</li>
+      <li>Mueva la oferta de B hacia la derecha poco a poco. ¿En qué punto C deja de venderle a A? ¿A partir de qué posición A empieza a ganar con el acuerdo, y qué tiene que pasar con el precio para que eso ocurra?</li>
+      <li>El modelo supone que t<sup>B</sup> = 0 y que la oferta de C es perfectamente elástica. ¿Cómo cambiarían las conclusiones si t<sup>B</sup> &gt; 0, o si comprarle menos a C hiciera bajar su precio de exportación (efectos en los términos de intercambio)?</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Economía Internacional 2 · Departamento de Economía, Pontificia Universidad Católica del Perú. Basado en el Tema 8 del curso.</div>
+</footer>
+
+<script>
+(function () {
+  // Parámetros fijos del modelo (unidades ilustrativas)
+  var PC = 4, tA = 2, Pt = PC + tA;          // precio mundial, arancel de A, precio con arancel
+  var a0 = 10, b0 = 0.05;                     // demanda de importaciones de A: P = a0 - b0·Q
+  var M3 = (a0 - Pt) / b0;                    // importaciones de A antes del ALC
+  var S1 = { pos: 33.5, slo: 0.06 };       // escenario 1: desviación pura
+  var S2 = { pos: 55.5, slo: 0.045 };         // escenario 2: creación de comercio
+  var QMAX = 130, PMAX = 10;
+
+  var svg = document.getElementById('g'), NS = 'http://www.w3.org/2000/svg';
+  var W = 560, H = 420, L = 46, R = 16, T = 16, B = 58;
+  var X = function (q) { return L + (q / QMAX) * (W - L - R); };
+  var Y = function (p) { return T + (1 - p / PMAX) * (H - T - B); };
+  var layer = document.createElementNS(NS, 'g'); svg.appendChild(layer);
+
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    layer.appendChild(e); return e;
+  }
+  function line(q1, p1, q2, p2, color, w, dash, op) {
+    return el('line', { x1: X(q1), y1: Y(p1), x2: X(q2), y2: Y(p2), stroke: color, 'stroke-width': w || 2,
+      'stroke-dasharray': dash || '', opacity: op == null ? 1 : op });
+  }
+  function poly(pts, fill, op) {
+    return el('polygon', { points: pts.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' '), fill: fill, opacity: op });
+  }
+  function txt(q, p, s, cls, dx, dy, anchor, color) {
+    var t = el('text', { x: X(q) + (dx || 0), y: Y(p) + (dy || 0), 'class': cls || '', 'text-anchor': anchor || 'start' }, s);
+    if (color) t.setAttribute('style', 'fill:' + color);
+    return t;
+  }
+  // texto con subíndice/superíndice: partes [[texto, 'sub'|'sup'|'']]
+  function rich(xpx, ypx, parts, cls, anchor, color) {
+    var t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', xpx); t.setAttribute('y', ypx);
+    t.setAttribute('class', cls || 'lbl'); t.setAttribute('text-anchor', anchor || 'start');
+    if (color) t.setAttribute('style', 'fill:' + color);
+    parts.forEach(function (p) {
+      var s = document.createElementNS(NS, 'tspan'); s.textContent = p[0];
+      if (p[1] === 'sub') { s.setAttribute('baseline-shift', 'sub'); s.setAttribute('font-size', '72%'); }
+      if (p[1] === 'sup') { s.setAttribute('baseline-shift', 'super'); s.setAttribute('font-size', '72%'); }
+      t.appendChild(s);
+    });
+    layer.appendChild(t); return t;
+  }
+
+  var pos = document.getElementById('pos'), slo = document.getElementById('slo');
+  var b1 = document.getElementById('s1'), b2 = document.getElementById('s2');
+
+  function fmt(v) {
+    var s = (Math.abs(v) < 0.05 ? 0 : v).toFixed(1).replace('.', ',');
+    return (v > 0.05 ? '+' : '') + s;
+  }
+  function setW(id, v) {
+    var e = document.getElementById(id); e.textContent = fmt(v);
+    e.className = 'n ' + (v > 0.05 ? 'pos' : v < -0.05 ? 'neg' : '');
+  }
+
+  function draw() {
+    var m1 = +pos.value, d = +slo.value;
+    var c = PC - d * m1;                            // S_B: P = c + d·Q
+    var SB = function (q) { return c + d * q; };
+    document.getElementById('posv').textContent = m1.toFixed(0) + ' unidades';
+    document.getElementById('slov').textContent = d.toFixed(3).replace('.', ',');
+    b1.className = (Math.abs(m1 - S1.pos) < 0.6 && Math.abs(d - S1.slo) < 0.0015) ? 'on' : '';
+    b2.className = (Math.abs(m1 - S2.pos) < 0.6 && Math.abs(d - S2.slo) < 0.0015) ? 'on' : '';
+
+    // Antes del ALC: precio Pt, B exporta M1, C exporta M1M3
+    var M1 = Math.max(0, m1);
+    var PSpre = M1 * (PC - c) / 2;                   // excedente de B a precio neto PC
+    var revPre = tA * M3;
+
+    // Después del ALC (tB = 0)
+    var M2 = (Pt - c) / d, caso, P, Q, M4 = null, revPost, M2s = null;
+    if (M2 < M3) { caso = 1; P = Pt; Q = M3; revPost = tA * (M3 - M2); M2s = M2; }
+    else {
+      M4 = (a0 - c) / (d + b0); P = SB(M4);
+      if (P > PC) { caso = 2; Q = M4; revPost = 0; }
+      else { caso = 3; P = PC; Q = (a0 - PC) / b0; M4 = Q; revPost = 0; }
+    }
+    var dCS = (Pt - P) * (M3 + Q) / 2;
+    var qB = Math.max(0, (P - c) / d);
+    var PSpost = qB * (P - c) / 2;
+    var dA = dCS - revPre + revPost, dB = PSpost - PSpre, dW = dA + dB;
+
+    // ---- dibujo ----
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+    // áreas
+    if (caso === 1) {
+      // transferencia a+b+c (rectángulo PC..Pt hasta M2, menos d) y pérdida d
+      poly([[0, PC], [0, Pt], [M2, Pt], [M1, PC]], '#e8b04a', 0.45);
+      poly([[M1, PC], [M2, Pt], [M2, PC]], 'var(--loss)', 0.5);
+      txt((M1 + 2 * M2) / 3, (2 * PC + Pt) / 3, 'd', 'lbl', 0, 4, 'middle');
+      txt(M1 / 2 + 2, (PC + Pt) / 2, 'a + b + c', 'lbl', 0, 4, 'middle');
+    } else if (caso === 2) {
+      poly([[0, P], [0, Pt], [M3, Pt], [M3, P]], '#e8b04a', 0.35);  // FGIN: vuelve a los consumidores
+      poly([[0, PC], [0, P], [M3, P], [M3, PC]], 'var(--loss)', 0.45); // NIKM
+      poly([[M3, Pt], [M4, P], [M3, P]], 'var(--gain)', 0.6);           // GHI
+    } else {
+      poly([[M3, Pt], [Q, PC], [M3, PC]], 'var(--gain)', 0.6);
+    }
+
+    // ejes
+    el('line', { x1: L, y1: T, x2: L, y2: Y(0), stroke: '#555', 'stroke-width': 1.2 });
+    el('line', { x1: L, y1: Y(0), x2: W - R, y2: Y(0), stroke: '#555', 'stroke-width': 1.2 });
+    el('text', { x: L - 8, y: T + 8, 'text-anchor': 'end', 'class': 'lbl' }, 'P');
+    el('text', { x: W - R, y: Y(0) + 22, 'text-anchor': 'end', 'class': 'lbl' }, 'Q');
+    el('text', { x: L - 6, y: Y(0) + 16, 'text-anchor': 'end' }, '0');
+
+    // precios
+    line(0, Pt, QMAX, Pt, '#555', 1.2);
+    line(0, PC, QMAX, PC, '#555', 1.2);
+    rich(L - 6, Y(Pt) + 4, [['P', ''], ['t', 'sup'], ['C', 'sub']], 'lbl', 'end');
+    rich(L - 6, Y(PC) + 4, [['P', ''], ['C', 'sub']], 'lbl', 'end');
+
+    // curvas
+    var qMA = a0 / b0;
+    line(0, a0, Math.min(QMAX, qMA), a0 - b0 * Math.min(QMAX, qMA), 'var(--cM)', 2.4);
+    rich(X(QMAX) - 4, Y(a0 - b0 * QMAX) - 8, [['M', ''], ['A', 'sub']], 'lbl', 'end', 'var(--cM)');
+    function seg(f, color, w, dash, op) {
+      var q0 = Math.max(0, (0 - c) / d), p0 = f(q0); // desde P >= 0
+      var q1 = QMAX, p1 = f(q1);
+      if (p1 > PMAX) { q1 = (PMAX - (p0 - d * q0)) / d; p1 = PMAX; }
+      line(q0, p0, q1, p1, color, w, dash, op);
+      return [q1, p1];
+    }
+    var eEnd = seg(function (q) { return SB(q) + tA; }, 'var(--cE)', 2, '6 4', 0.6);
+    rich(X(eEnd[0]) - 6, Y(eEnd[1]) + 22, [['E', ''], ['t', 'sup'], ['B', 'sub']], 'lbl', 'end', 'var(--cE)');
+    var sEnd = seg(SB, 'var(--cB)', 2.6);
+    rich(X(sEnd[0]) - 6, Y(sEnd[1]) + 24, [['S', ''], ['B', 'sub']], 'lbl', 'end', 'var(--cB)');
+
+    // marcas de cantidad
+    function mark(q, name, color, row) {
+      if (q == null || q < 0 || q > QMAX) return;
+      line(q, 0, q, Math.max(PC, Math.min(Pt, caso === 2 && q === M4 ? P : Pt)), color || '#888', 1, '3 3');
+      rich(X(q), Y(0) + 16 + (row || 0) * 22, [['M', ''], [name, 'sub']], 'lbl', 'middle', color);
+    }
+    mark(M1, '1', '#555');
+    if (caso === 1) mark(M2s, '2', 'var(--cB)', Math.abs(M2s - M1) < 9 ? 1 : 0);
+    mark(M3, '3', '#555', (caso === 1 && Math.abs(M2s - M3) < 9) ? 1 : 0);
+    if (caso >= 2) mark(M4, '4', 'var(--cB)', Math.abs(M4 - M3) < 9 ? 1 : 0);
+
+    // letras de puntos en caso 2
+    if (caso === 2) {
+      txt(0, Pt, 'F', 'small', 4, -4); txt(M3, Pt, 'G', 'small', 3, -5);
+      txt(0, P, 'N', 'small', 4, -3); txt(M3, P, 'I', 'small', -10, -3); txt(M4, P, 'H', 'small', 4, 4);
+      txt(0, PC, 'M', 'small', 4, 13); txt(M3, PC, 'K', 'small', 3, 13);
+      line(0, P, M4, P, '#777', 1, '4 3');
+    }
+
+    // veredicto
+    var cs = document.getElementById('case'), ex = document.getElementById('expl');
+    if (caso === 1) {
+      cs.textContent = 'Desviación de comercio pura';
+      ex.textContent = 'La oferta de B no cubre toda la demanda de A: A sigue importando de C y el precio en A no cambia. A importa ' +
+        M2.toFixed(0) + ' unidades de B (antes ' + M1.toFixed(0) + '). A pierde a + b + c + d de recaudación, B gana a + b + c, y el bloque pierde d.';
+    } else if (caso === 2) {
+      cs.textContent = 'Creación de comercio: C queda fuera';
+      ex.textContent = 'La oferta de B corta la demanda de importaciones de A por debajo de F, así que el precio en A cae a ' + P.toFixed(2).replace('.', ',') +
+        '. Se crea comercio por ' + (M4 - M3).toFixed(0) + ' unidades. A gana el triángulo GHI (verde) y pierde el rectángulo NIKM (rojo): el efecto en A es ' +
+        (dA > 0.05 ? 'positivo.' : dA < -0.05 ? 'negativo.' : 'casi nulo.');
+    } else {
+      cs.textContent = 'El precio en A cae hasta PC';
+      ex.textContent = 'La oferta de B es tan grande que el precio en A baja hasta el precio mundial. Ya no hay transferencia a B y solo queda la ganancia por creación de comercio.';
+    }
+    setW('wA', dA); setW('wB', dB); setW('wW', dW);
+  }
+
+  function setScenario(s) { pos.value = s.pos; slo.value = s.slo; draw(); }
+  pos.addEventListener('input', draw); slo.addEventListener('input', draw);
+  b1.addEventListener('click', function () { setScenario(S1); });
+  b2.addEventListener('click', function () { setScenario(S2); });
+  document.getElementById('rs').addEventListener('click', function () { setScenario(S1); });
+  setScenario(S1);
+})();
+</script>
+</body>
+</html>
